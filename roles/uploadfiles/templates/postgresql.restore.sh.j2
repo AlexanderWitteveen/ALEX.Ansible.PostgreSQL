@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# Remove current PostgreSQL data directory contents
+if [ -n "$(ls -A /{{ prop_basename}}/postgresql/data)" ]; then
+    rm -r -f /{{ prop_basename}}/postgresql/data/*
+fi
+
+# Restore latest backup of PostgreSQL data directory
+if [ -n "$(ls -A /mnt/data-{{ prop_environment }}/postgresql/{{ prop_hostname }}/backup)" ]; then
+    ls -tr /mnt/data-{{ prop_environment }}/postgresql/{{ prop_hostname }}/backup | tail -n 1 | xargs -I {} unzip -o /mnt/data-{{ prop_environment }}/postgresql/{{ prop_hostname }}/backup/{} -d /
+fi

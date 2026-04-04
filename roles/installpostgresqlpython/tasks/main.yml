@@ -1,0 +1,11 @@
+---
+
+- ansible.builtin.pip:
+    name: "{{ packages }}"
+    state: present
+  vars:
+    packages:
+      - psycopg2-binary
+    ansible_connection: "{{ prop_ansible_connection }}"
+    ansible_host: "{{ prop_ipaddress }}"
+  become: true

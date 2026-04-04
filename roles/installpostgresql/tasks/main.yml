@@ -1,0 +1,27 @@
+---
+
+- ansible.builtin.include_role: # knownoshost
+    name: alex.base.knownoshost
+
+- ansible.builtin.include_role: # create datafolders
+    name: alex.debian13.datafolders
+  vars:
+    args_datafolder_local: 
+      - name: postgresql/data/db
+      - name: postgresql/defaults
+    args_datafolder_remote:
+      - name: backup
+        service: postgresql
+        mount: data-{{ prop_environment }}
+
+- ansible.builtin.include_role: # upload files
+    name: alex.postgresql.uploadfiles
+
+- ansible.builtin.include_role: # docker compose
+    name: alex.debian13.dockercompose
+  vars:
+    args_run_scripts:
+      - /{{ prop_basename }}/scripts/postgresql.restore.sh
+    args_docker_images:
+      - file: postgresql/postgresql.18.3.base.tar
+    args_compose_file: "/{{ prop_basename }}/docker/postgresql.yml"

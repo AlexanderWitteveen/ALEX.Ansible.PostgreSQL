@@ -1,0 +1,22 @@
+---
+
+- name: Upload files
+  ansible.builtin.template:
+    src: "{{ item.source }}"
+    dest: "{{ item.target }}"
+    owner: "{{ prop_admin_username }}"
+    group: "{{ prop_admin_groupname }}"
+    mode: '0777'
+  loop:
+    - source: postgresql.yml.j2
+      target: "/{{ prop_basename }}/docker/postgresql.yml"
+    - source: postgresql.backup.sh.j2
+      target: "/{{ prop_basename }}/scripts/postgresql.backup.sh"
+    - source: postgresql.restore.sh.j2
+      target: "/{{ prop_basename }}/scripts/postgresql.restore.sh"
+    - source: postgresql.init.sh.j2
+      target: "/{{ prop_basename }}/scripts/postgresql.init.sh"
+  vars:
+    ansible_connection: ssh
+    ansible_host: "{{ prop_ipaddress }}"
+  become: true
